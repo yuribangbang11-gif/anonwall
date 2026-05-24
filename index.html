@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ANON</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Gloria+Hallelujah&family=Gochi+Hand&family=Homemade+Apple&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background-image: url("anon1.gif");
+      background-size: cover;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:600px;
+      text-align:center;
+    }
+
+    h1{
+      color:#777832;
+      font-size:3.5rem;
+      margin-bottom:10px;
+      letter-spacing:2px;
+
+      font-family: "Fredericka the Great", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    p{
+      font-size:1.2rem;
+      font-family: "Gloria Hallelujah", cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .subtitle{
+      color:#888;
+      margin-bottom:30px;
+    }
+
+    textarea{
+      width:100%;
+      height:160px;
+      background:#ffffff;
+      border:2px solid #fffb85;
+      border-radius:12px;
+      color:#888;
+      padding:15px;
+      resize:none;
+      font-size:1rem;
+      outline:none;
+      margin-bottom:15px;
+      
+      font-family: "Gloria Hallelujah", cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    button{
+      width:100%;
+      background:#777832;
+      color:white;
+      border:none;
+      padding:14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:1rem;
+      font-family: "Fredericka the Great", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    button:hover{
+      background:#777832;
+    }
+
+    .thank-you{
+      display:none;
+      margin-top:20px;
+      color:#ccc;
+      padding:15px;
+      border:1px solid #777832;
+      border-radius:10px;
+      font-family: "Gochi Hand", cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+    @media (max-width: 768px) {
+      body{
+        background-image: url("anon2.gif");
+        background-size: cover;
+    }
+  }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>ANONYMOUS WALL</h1>
+    <p class="subtitle">leave a thought anonymously</p>
+
+    <textarea id="messageInput" placeholder="type something..."></textarea>
+
+    <button id="postBtn">send message</button>
+
+    <div class="thank-you" id="thankYou">
+      thank you for leaving a message.
+    </div>
+
+  </div>
+
+  <script>
+    // FIXED EMAILJS INIT
+    emailjs.init("jFXbgAXOg2VSHnkZ6");
+
+    const postBtn = document.getElementById("postBtn");
+    const messageInput = document.getElementById("messageInput");
+    const thankYou = document.getElementById("thankYou");
+
+    postBtn.addEventListener("click", async () => {
+
+      const message = messageInput.value.trim();
+
+      if(!message) return;
+
+      try {
+
+        await emailjs.send(
+          "service_gn0kyij",
+          "template_2ya5qld",
+          {
+              name: "Anonymous",
+              email: "anonymous@wall.com",
+              message: message
+          }
+        );
+
+        messageInput.value = "";
+
+        thankYou.style.display = "block";
+
+        setTimeout(() => {
+          location.reload();
+        }, 2500);
+
+      } catch (error) {
+        console.log(error);
+        alert("EmailJS failed. Check your keys/service/template.");
+      }
+
+    });
+  </script>
+
+</body>
+</html>
